@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: #5a1738;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: radial-gradient(circle at 15% 15%, #ffe5ef 0, transparent 32%),
+                radial-gradient(circle at 85% 20%, #ffe0c9 0, transparent 30%),
+                linear-gradient(145deg, #f7c9d8, #f9d9d0 48%, #d9c5e8);
+    overflow-x: hidden;
+  }
+  .glow { position: fixed; width: 240px; height: 240px; border-radius: 50%;
+    background: #fff4; filter: blur(55px); pointer-events: none; }
+  .glow.one { top: 8%; left: -70px; }
+  .glow.two { right: -80px; bottom: 5%; background: #ffb7ce66; }
+  main { width: min(920px, 92%); margin: 0 auto; padding: 64px 0 70px; text-align: center; position: relative; }
+  .heart { font-size: 38px; color: #b52d62; animation: pulse 1.8s infinite; }
+  h1 { margin: 10px 0 8px; font-size: clamp(3rem, 10vw, 6.5rem); font-weight: normal; font-style: italic; letter-spacing: -3px; }
+  .subtitle { font-size: clamp(1.05rem, 3vw, 1.45rem); letter-spacing: 2px; margin: 0 auto 28px; }
+  .intro { font-family: Arial, sans-serif; font-size: 1rem; line-height: 1.8; max-width: 580px; margin: 0 auto 30px; color: #6c3650; }
+  .sorry-wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 11px; margin: 30px 0; }
+  .sorry-wall span { display: block; padding: 12px 8px; border: 1px solid #ffffffa8; border-radius: 16px;
+    background: #fff6; box-shadow: 0 5px 18px #8c3c5b12; font-size: 1rem; animation: float 4s ease-in-out infinite; }
+  .sorry-wall span:nth-child(3n) { animation-delay: -1.2s; }
+  .sorry-wall span:nth-child(3n + 1) { animation-delay: -2.2s; }
+  .closing { margin-top: 32px; font-size: clamp(1.2rem, 4vw, 1.7rem); font-style: italic; line-height: 1.7; }
+  .small-heart { color: #b52d62; font-size: 24px; }
+  footer { margin-top: 42px; font: 12px Arial, sans-serif; letter-spacing: 2px; color: #86566d; }
+  @keyframes pulse { 50% { transform: scale(1.18); } }
+  @keyframes float { 50% { transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<main>
+  <div class="heart">♡</div>
+  <h1>I am sorry</h1>
+  <p class="subtitle">TO AN AMAZING PERSON</p>
+  <p class="intro">I may not have the perfect words, but I want you to know that I am genuinely sorry. You deserve kindness, respect and honesty.</p>
+  <section class="sorry-wall" id="sorryWall" aria-label="A lot of apologies"></section>
+  <p class="closing">I am sorry, truly.<br>And I hope you know how much I mean that.<br><span class="small-heart">♥</span></p>
+  <footer>MADE WITH SINCERITY</footer>
+</main>
+<script>
+  const wall = document.getElementById('sorryWall');
+  // Add 120 gentle repetitions so the apology fills the page.
+  for (let i = 0; i < 120; i++) {
+    const line = document.createElement('span');
+    line.textContent = 'I am sorry';
+    wall.appendChild(line);
+  }
+</script>
+</body>
+</html>
