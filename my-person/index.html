@@ -5,6 +5,11 @@
 <title>Happy Birthday, Makatendeka ♡</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff8fb;color:#704257;font-family:Georgia,'Times New Roman',serif}
+.floating-hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.floating-hearts span{position:absolute;bottom:-55px;color:#d77fa1;opacity:0;font-size:19px;animation:floatHeart 13s linear infinite;filter:drop-shadow(0 3px 5px #c77a9826)}
+.floating-hearts span:nth-child(1){left:5%;animation-delay:0s;font-size:15px}.floating-hearts span:nth-child(2){left:14%;animation-delay:4s;font-size:24px}.floating-hearts span:nth-child(3){left:25%;animation-delay:8s;font-size:17px}.floating-hearts span:nth-child(4){left:36%;animation-delay:2s;font-size:22px}.floating-hearts span:nth-child(5){left:47%;animation-delay:6s;font-size:14px}.floating-hearts span:nth-child(6){left:58%;animation-delay:1s;font-size:25px}.floating-hearts span:nth-child(7){left:69%;animation-delay:9s;font-size:16px}.floating-hearts span:nth-child(8){left:80%;animation-delay:5s;font-size:21px}.floating-hearts span:nth-child(9){left:91%;animation-delay:3s;font-size:15px}.floating-hearts span:nth-child(10){left:31%;animation-delay:10s;font-size:18px}
+@keyframes floatHeart{0%{transform:translateY(0) rotate(-12deg) scale(.7);opacity:0}12%{opacity:.65}80%{opacity:.45}100%{transform:translateY(-115vh) rotate(22deg) scale(1.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.floating-hearts span{animation:none;display:none}}
 main{max-width:760px;margin:auto;background:linear-gradient(180deg,#fff9fc,#fdebf2 55%,#fff9fc);overflow:hidden}
 .hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 22px;background:radial-gradient(ellipse at center,#fff,#f9dce8)}
 .kicker{font:11px Arial;letter-spacing:4px;text-transform:uppercase;color:#a66a83}
@@ -18,7 +23,7 @@ h2{font-weight:normal;font-size:30px;color:#9a5272;margin:0 0 17px}.panel p{font
 button{border:0;border-radius:30px;padding:15px 24px;background:linear-gradient(120deg,#d98aaa,#b85b82);color:white;font-size:14px;margin-top:18px}
 .hidden{display:none;margin-top:20px;background:#fff1f6;padding:22px;border-radius:17px;font-size:17px;line-height:1.9}
 footer{text-align:center;padding:35px 18px 48px;color:#a9778d;font:11px Arial;letter-spacing:2px}
-</style></head><body><main>
+</style></head><body><div class="floating-hearts" aria-hidden="true"><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span></div><main>
 <header class="hero"><div class="kicker">A little page made just for you</div><h1>Happy Birthday,<em>Makatendeka ♡</em></h1><p>Today, the world gets to celebrate you. I hope this little corner reminds you how appreciated and special you are.</p><a class="down" href="#her-photo">A LITTLE SOMETHING FOR YOU ↓</a></header>
 <section id="her-photo"><figure class="portrait"><img src="makatendeka.jpg" alt="Makatendeka — add her photo as makatendeka.jpg in this folder"></figure><div class="caption">A beautiful moment worth celebrating.</div></section>
 <section><div class="panel"><h2>To my babe,</h2>
