@@ -42,11 +42,37 @@ h2{font-weight:normal;font-size:32px;color:#8c4566;margin:0 0 20px}
 button{position:relative;border:1px solid #b58a4f;border-radius:30px;padding:16px 27px;background:linear-gradient(120deg,#a94d72,#713650);color:#fffaf7;font-size:14px;margin-top:18px;box-shadow:0 9px 20px #78334d30}
 .hidden{position:relative;display:none;margin-top:22px;background:linear-gradient(135deg,#fce8ef,#fff8f1);border:1px solid #e5c58d;padding:25px;border-radius:19px;font-size:17px;line-height:2;color:#654457}
 footer{text-align:center;padding:40px 18px 52px;color:#95677c;font:11px Arial;letter-spacing:2.5px}
+
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:28px 0 12px}
+.note-card{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;min-height:170px;margin:0;padding:22px 16px;border:1px solid #d8b77e;border-radius:20px;background:linear-gradient(145deg,#fffdfb,#fbeaf0);color:#693b53;box-shadow:0 10px 24px #713b5014;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.note-card:hover{transform:translateY(-4px);box-shadow:0 15px 28px #713b5022}
+.note-icon{font-size:28px;color:#b58a4f}
+.note-title{font:16px Georgia,serif;line-height:1.45;color:#81445f}
+.note-hint{font:10px Arial,sans-serif;letter-spacing:.7px;color:#a47789}
+.note-reveal{display:none;font:14px/1.8 Georgia,serif;color:#654457;padding-top:10px;border-top:1px solid #ead7dc}
+.note-card.open{background:linear-gradient(145deg,#fff8f5,#f6dce6)}
+.note-card.open .note-reveal{display:block}
+.note-card.open .note-hint{display:none}
+.final-note-button{background:linear-gradient(120deg,#bd7894,#8c4566)}
+#final-note{margin-top:20px}
+@media(max-width:520px){.memory-grid{grid-template-columns:1fr}.note-card{min-height:145px}}
 </style></head><body><div class="floating-hearts" aria-hidden="true"><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span></div><main>
 <header class="hero"><div class="kicker">A little page made just for you</div><h1>Happy Birthday,<em>Makatendeka ♡</em></h1><p>Today, the world gets to celebrate you. I hope this little corner reminds you how appreciated and special you are.</p><a class="down" href="#her-photo">A LITTLE SOMETHING FOR YOU ↓</a></header>
 <section id="her-photo"><figure class="portrait"><img src="makatendeka.jpg" alt="Makatendeka — add her photo as makatendeka.jpg in this folder"></figure><div class="caption">A beautiful moment worth celebrating.</div></section>
 <section><div class="panel"><h2>To my babe,</h2>
 <p>Happy birthday, babe. I wish I could put into words just how much you mean to me. You have this beautiful way of making me feel loved for simply being myself, and I hope you know how much that means to me. I don't have to pretend around you or try to be someone I'm not. You make me feel accepted, appreciated and cared for. That's something I never want to take for granted.</p><div class="ornament">♡　✧　♡</div>
 <p>I hope today reminds you of how special you are, not just to me, but to everyone lucky enough to know you. I wish you days filled with genuine happiness, quiet moments of peace, exciting opportunities and little reasons to smile when you least expect them. And whenever life gets difficult, I hope you remember that you are worthy of kindness, care and all the good things you're working towards.</p><div class="ornament">✧　♡　✧</div><p><em>Thank you for being exactly who you are, babe. I'm so grateful our paths crossed, and I hope I get to keep making beautiful memories with you. You deserve to feel as special as you make the people around you feel. Happy birthday. I love you. ♡</em></p></div></section>
-<section><div class="panel"><h2>A little something more…</h2><p>I saved one more message just for you. Open it when you're ready. 💌</p><button onclick="document.getElementById('surprise').style.display='block';this.style.display='none'">Open your surprise</button><div id="surprise" class="hidden">If there's one thing I want you to take from this little message, it's this: you are appreciated more than you know. The way you care, the way you make me feel comfortable being myself, and simply the person you are mean so much to me. I hope you never forget how deserving you are of love, happiness and beautiful things. Today is your day, babe. Enjoy every bit of it. ♡</div></div></section>
-<footer>MADE WITH LOVE & CARE · FOR MAKATENDEKA ♡</footer></main></body></html>
+<section id="little-things"><div class="panel"><h2>If you could see what I see…</h2><p>There are little things about you that mean more to me than I can properly explain. Tap each note. I wrote every one with you in mind. ♡</p>
+<div class="memory-grid">
+<button class="note-card" type="button" onclick="revealNote(this)" aria-expanded="false"><span class="note-icon">♡</span><span class="note-title">The way you understand me</span><span class="note-hint">A little note for you · tap to open</span><span class="note-reveal">You understand parts of me that I sometimes struggle to put into words. You know my story, my background and the person I am, and you never make me feel that I have to hide any of it. Being understood by you is a gift I don't take for granted.</span></button>
+<button class="note-card" type="button" onclick="revealNote(this)" aria-expanded="false"><span class="note-icon">✧</span><span class="note-title">The way you choose me</span><span class="note-hint">A little note for you · tap to open</span><span class="note-reveal">You have seen more than just the easy, polished parts of me, and still you choose to care. That reminds me that I can be loved as I am. I hope I always make you feel that same acceptance, respect and warmth.</span></button>
+<button class="note-card" type="button" onclick="revealNote(this)" aria-expanded="false"><span class="note-icon">♥</span><span class="note-title">The happiness you bring</span><span class="note-hint">A little note for you · tap to open</span><span class="note-reveal">You make me smile in ways that stay with me long after we've said goodbye. Even ordinary moments feel brighter when you're around. I find myself looking back on them and smiling all over again.</span></button>
+<button class="note-card" type="button" onclick="revealNote(this)" aria-expanded="false"><span class="note-icon">❀</span><span class="note-title">What I wish for you</span><span class="note-hint">A little note for you · tap to open</span><span class="note-reveal">I hope life is gentle with you. I hope your dreams find room to grow, your efforts lead somewhere beautiful, and you always have people around you who see your worth. You deserve happiness that feels peaceful, genuine and lasting.</span></button>
+</div>
+<div class="ornament">✧　♡　✧</div>
+<h2>A final little reminder</h2><p>There's something I want you to carry with you beyond today.</p><button class="final-note-button" type="button" onclick="revealFinal(this)">Read your little reminder ♡</button><div id="final-note" class="hidden">If you ever wonder whether you make a difference in someone's life, I hope you remember this: you make a beautiful difference in mine. Thank you for seeing me, understanding me and making me feel comfortable being myself. I hope this new chapter gives back some of the joy you bring into my days. Keep being wonderfully, unapologetically you, Makatendeka. You are cherished. ♡</div>
+</div></section>
+<footer>MADE WITH LOVE & CARE · FOR MAKATENDEKA ♡</footer></main><script>
+function revealNote(button){const isOpen=button.classList.toggle('open');button.setAttribute('aria-expanded',String(isOpen));}
+function revealFinal(button){const note=document.getElementById('final-note');note.style.display='block';button.style.display='none';}
+</script></body></html>
