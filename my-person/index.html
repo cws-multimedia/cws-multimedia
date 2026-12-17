@@ -156,6 +156,8 @@ section{scroll-margin-top:70px}
 #her-gallery .gallery-grid .gallery-polaroid:nth-child(6){left:61%;top:145px}
 #her-gallery .gallery-grid .gallery-polaroid:nth-child(7){left:12%;top:285px}
 #her-gallery .gallery-grid .gallery-polaroid:nth-child(8){left:50%;top:295px}
+#her-gallery .gallery-grid{overflow:hidden}
+#her-gallery .gallery-grid .gallery-polaroid{animation:none;transform:none}
 </style></head><body><div class="intro-screen" aria-hidden="true"><p>Someone very special is celebrating today… ♡</p></div><div class="petal-layer" aria-hidden="true"><span class="petal">❀</span><span class="petal">✿</span><span class="petal">❀</span><span class="petal">✿</span><span class="petal">❀</span></div><div class="floating-hearts" aria-hidden="true"><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span></div><main>
 <header class="hero" id="home"><div class="day-stamp">A DAY MADE JUST FOR YOU · ♡</div><h1>Happy Birthday,<em>My Love ♡</em></h1><p>Today, the world gets to celebrate you. I hope this little corner reminds you how appreciated and special you are.</p><div class="signature">Makatendeka ♡</div></header>
 <nav class="site-nav"><a href="#her-gallery">Photos</a><a href="#birthday-music-section">Music</a><a href="#love-notes">Notes</a><a href="#final-letter">Letter</a></nav>
@@ -179,4 +181,15 @@ function show(n){i=(n+photos.length)%photos.length;const pic=photos[i].querySele
 function close(){clearInterval(timer);box.classList.remove('open');}
 photos.forEach((f,n)=>{f.tabIndex=0;f.setAttribute('role','button');const open=()=>{box.classList.add('open');show(n);};f.addEventListener('click',open);f.addEventListener('keydown',e=>{if(e.key==='Enter')open();});});
 buttons[0].onclick=()=>show(i-1);buttons[1].onclick=close;buttons[2].onclick=()=>show(i+1);})();
+(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const area=document.querySelector('#her-gallery .gallery-grid');
+const items=[...area.querySelectorAll('.gallery-polaroid')].map((el,n)=>{const angle=n*2.4+0.7,speed=22+(n%3)*5;return{el,x:el.offsetLeft,y:el.offsetTop,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed};});
+let last;
+function move(now){const t=last?Math.min((now-last)/1000,0.05):0;last=now;
+for(const p of items){const maxX=area.clientWidth-p.el.offsetWidth,maxY=area.clientHeight-p.el.offsetHeight;p.x+=p.vx*t;p.y+=p.vy*t;
+if(p.x<=0){p.x=0;p.vx=Math.abs(p.vx);}if(p.x>=maxX){p.x=maxX;p.vx=-Math.abs(p.vx);}
+if(p.y<=0){p.y=0;p.vy=Math.abs(p.vy);}if(p.y>=maxY){p.y=maxY;p.vy=-Math.abs(p.vy);}
+p.el.style.transform='translate('+(p.x-p.el.offsetLeft)+'px,'+(p.y-p.el.offsetTop)+'px)';}
+requestAnimationFrame(move);}
+requestAnimationFrame(move);})();
 </script></body></html>
