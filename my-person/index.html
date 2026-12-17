@@ -136,7 +136,7 @@ footer{text-align:center;padding:40px 18px 52px;color:#95677c;font:11px Arial;le
 .slideshow p{margin:0;font:italic 18px Georgia,serif}
 .slideshow button{padding:11px 18px;margin:0 5px;border:1px solid #d7b778;border-radius:24px;background:#fff8ed;color:#713650;font-size:14px}
 #her-gallery .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:360px;margin:14px auto 0}
-#her-gallery .gallery-grid .gallery-polaroid{width:72%;margin:14%;padding:5px;transform:none;cursor:pointer;animation:wander 9s ease-in-out infinite}
+#her-gallery .gallery-grid .gallery-polaroid{width:72%;margin:14%;padding:5px;cursor:pointer;animation:wander 9s ease-in-out infinite}
 #her-gallery .gallery-polaroid p{display:none}
 #her-gallery .gallery-grid .gallery-polaroid:nth-child(2n){animation-direction:reverse;animation-duration:11s}
 #her-gallery .gallery-grid .gallery-polaroid:nth-child(3n){animation-delay:-4s;animation-duration:8s}
@@ -146,6 +146,8 @@ section[data-page] .wish-list{text-align:center}
 section[data-page="love-notes"] .memory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 section[data-page="love-notes"] .note-card{min-height:110px;padding:13px 8px;gap:6px}
 section[data-page="love-notes"] .note-title{font-size:14px}
+#her-gallery .gallery-grid{display:block;position:relative;height:540px;overflow:hidden}
+#her-gallery .gallery-grid .gallery-polaroid{position:absolute;left:0;top:0;width:28%;margin:0;padding:4px;animation:none}
 .page-off{display:none!important}
 .intro-screen{background:linear-gradient(145deg,#fff7f9,#f9e3eb 55%,#f4c2d5)}
 .intro-screen p{color:#78435e;font-weight:300;font-size:21px;line-height:1.8}
@@ -178,4 +180,15 @@ buttons[0].onclick=()=>show(i-1);buttons[1].onclick=close;buttons[2].onclick=()=
 function showPage(){const ids=['home','her-gallery','birthday-music-section','love-notes','final-letter'];const id=ids.includes(location.hash.slice(1))?location.hash.slice(1):'home';
 ids.forEach(x=>document.getElementById(x).classList.toggle('page-off',x!==id));document.querySelector('.ending').classList.toggle('page-off',id!=='final-letter');document.querySelectorAll('[data-page]').forEach(e=>e.classList.toggle('page-off',e.dataset.page!==id));window.scrollTo(0,0);}
 window.addEventListener('hashchange',showPage);showPage();
+(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){const g=document.querySelector('#her-gallery .gallery-grid');g.style.height='auto';g.querySelectorAll('.gallery-polaroid').forEach(e=>{e.style.position='static';e.style.display='inline-block';e.style.margin='2%';});return;}
+const area=document.querySelector('#her-gallery .gallery-grid');let items,last,width;
+const rnd=()=>(Math.random()<0.5?-1:1)*(18+Math.random()*30);
+function setup(){width=area.clientWidth;items=[...area.querySelectorAll('.gallery-polaroid')].map((el,n)=>({el,x:(n%3)*(width-el.offsetWidth)/2,y:Math.floor(n/3)*(area.clientHeight-el.offsetHeight)/2,vx:rnd(),vy:rnd()}));}
+function step(now){const t=last?Math.min((now-last)/1000,0.04):0;last=now;requestAnimationFrame(step);if(!area.clientWidth)return;if(width!==area.clientWidth)setup();
+for(const p of items){if(Math.random()<t*0.25){p.vx=rnd();p.vy=rnd();}p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;p.x+=p.vx*t;p.y+=p.vy*t;}
+for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j],ox=Math.min(a.x+a.w-b.x,b.x+b.w-a.x),oy=Math.min(a.y+a.h-b.y,b.y+b.h-a.y);if(ox<=0||oy<=0)continue;
+const k=ox<oy?'x':'y',v=ox<oy?'vx':'vy',d=(a[k]<b[k]?-1:1)*Math.min(ox,oy)/2;a[k]+=d;b[k]-=d;a[v]=Math.sign(d)*Math.abs(a[v]);b[v]=-Math.sign(d)*Math.abs(b[v]);}
+for(const p of items){const mx=width-p.w,my=area.clientHeight-p.h;if(p.x<0){p.x=0;p.vx=Math.abs(p.vx);}if(p.x>mx){p.x=mx;p.vx=-Math.abs(p.vx);}if(p.y<0){p.y=0;p.vy=Math.abs(p.vy);}if(p.y>my){p.y=my;p.vy=-Math.abs(p.vy);}
+p.el.style.transform='translate('+p.x+'px,'+p.y+'px)';}}
+requestAnimationFrame(step);})();
 </script></body></html>
