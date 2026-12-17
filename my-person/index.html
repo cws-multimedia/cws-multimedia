@@ -183,7 +183,7 @@ ids.forEach(x=>document.getElementById(x).classList.toggle('page-off',x!==id));d
 window.addEventListener('hashchange',showPage);showPage();
 (function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){const g=document.querySelector('#her-gallery .gallery-grid');g.style.height='auto';g.querySelectorAll('.gallery-polaroid').forEach(e=>{e.style.position='static';e.style.display='inline-block';e.style.margin='2%';});return;}
 const area=document.querySelector('#her-gallery .gallery-grid');let items,last,width;
-const rnd=()=>(Math.random()<0.5?-1:1)*(45+Math.random()*45);
+const rnd=()=>(Math.random()<0.5?-1:1)*(22+Math.random()*20);
 function setup(){width=area.clientWidth;items=[...area.querySelectorAll('.gallery-polaroid')].map((el,n)=>({el,x:(n%3)*(width-el.offsetWidth)/2,y:Math.floor(n/3)*(area.clientHeight-el.offsetHeight)/2,vx:rnd(),vy:rnd()}));}
 function step(now){const t=last?Math.min((now-last)/1000,0.04):0;last=now;requestAnimationFrame(step);if(!area.clientWidth)return;if(width!==area.clientWidth)setup();
 for(const p of items){p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;p.x+=p.vx*t;p.y+=p.vy*t;}
