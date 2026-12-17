@@ -151,6 +151,7 @@ section[data-page="love-notes"] .note-title{font-size:14px}
 .page-off{display:none!important}
 .intro-screen{background:linear-gradient(145deg,#fff7f9,#f9e3eb 55%,#f4c2d5)}
 .intro-screen p{color:#78435e;font-weight:300;font-size:21px;line-height:1.8}
+#her-gallery .gallery-grid .gallery-polaroid{width:34%}
 </style></head><body><div class="intro-screen" aria-hidden="true"><p>Someone very special is celebrating today…<br>This is the day an amazing, beautiful person came into the world. ♡</p></div><div class="petal-layer" aria-hidden="true"><span class="petal">❀</span><span class="petal">✿</span><span class="petal">❀</span><span class="petal">✿</span><span class="petal">❀</span></div><div class="floating-hearts" aria-hidden="true"><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span></div><main><nav class="site-nav"><a href="#home">Home</a><a href="#her-gallery">Photos</a><a href="#birthday-music-section">Music</a><a href="#love-notes">Notes</a><a href="#final-letter">Letter</a></nav>
 
 <header class="hero" id="home"><div class="day-stamp">A DAY MADE JUST FOR YOU · ♡</div><h1>Happy Birthday,<em>My Love ♡</em></h1><p>Welcome, my love. ♡<br>Today the sun rose for my favourite person.<br>I made this little place just for you,<br>with your smile on my mind the whole time.<br>Take it slow and enjoy every bit of it.<br>Happy birthday. You are so deeply loved.</p><div class="signature">Makatendeka ♡</div></header>
@@ -182,12 +183,10 @@ ids.forEach(x=>document.getElementById(x).classList.toggle('page-off',x!==id));d
 window.addEventListener('hashchange',showPage);showPage();
 (function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){const g=document.querySelector('#her-gallery .gallery-grid');g.style.height='auto';g.querySelectorAll('.gallery-polaroid').forEach(e=>{e.style.position='static';e.style.display='inline-block';e.style.margin='2%';});return;}
 const area=document.querySelector('#her-gallery .gallery-grid');let items,last,width;
-const rnd=()=>(Math.random()<0.5?-1:1)*(18+Math.random()*30);
+const rnd=()=>(Math.random()<0.5?-1:1)*(45+Math.random()*45);
 function setup(){width=area.clientWidth;items=[...area.querySelectorAll('.gallery-polaroid')].map((el,n)=>({el,x:(n%3)*(width-el.offsetWidth)/2,y:Math.floor(n/3)*(area.clientHeight-el.offsetHeight)/2,vx:rnd(),vy:rnd()}));}
 function step(now){const t=last?Math.min((now-last)/1000,0.04):0;last=now;requestAnimationFrame(step);if(!area.clientWidth)return;if(width!==area.clientWidth)setup();
-for(const p of items){if(Math.random()<t*0.25){p.vx=rnd();p.vy=rnd();}p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;p.x+=p.vx*t;p.y+=p.vy*t;}
-for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j],ox=Math.min(a.x+a.w-b.x,b.x+b.w-a.x),oy=Math.min(a.y+a.h-b.y,b.y+b.h-a.y);if(ox<=0||oy<=0)continue;
-const k=ox<oy?'x':'y',v=ox<oy?'vx':'vy',d=(a[k]<b[k]?-1:1)*Math.min(ox,oy)/2;a[k]+=d;b[k]-=d;a[v]=Math.sign(d)*Math.abs(a[v]);b[v]=-Math.sign(d)*Math.abs(b[v]);}
+for(const p of items){p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;p.x+=p.vx*t;p.y+=p.vy*t;}
 for(const p of items){const mx=width-p.w,my=area.clientHeight-p.h;if(p.x<0){p.x=0;p.vx=Math.abs(p.vx);}if(p.x>mx){p.x=mx;p.vx=-Math.abs(p.vx);}if(p.y<0){p.y=0;p.vy=Math.abs(p.vy);}if(p.y>my){p.y=my;p.vy=-Math.abs(p.vy);}
 p.el.style.transform='translate('+p.x+'px,'+p.y+'px)';}}
 requestAnimationFrame(step);})();
